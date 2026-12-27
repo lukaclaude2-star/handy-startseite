@@ -1,0 +1,8 @@
+.superpowers/
+core/.build/
+ios/*.xcodeproj/
+*.p8
+.env
+__pycache__/
+demos/
+docs/
