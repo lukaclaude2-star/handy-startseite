@@ -44,7 +44,7 @@ struct HomeView: View {
 
     private func content(now: Date) -> some View {
         let part = daypart(hour: Calendar.current.component(.hour, from: now))
-        let accent = accentColor(part)
+        let accent = daypartColor(part)
         return VStack(spacing: 10) {
             VStack(spacing: 0) {
                 Text(clockText(now))
