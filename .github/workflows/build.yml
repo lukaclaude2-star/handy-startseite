@@ -39,3 +39,9 @@ jobs:
           APP="$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/Linien.app"
           test -f "$APP/Linien"
           test -f "$APP/PlugIns/LinienWidget.appex/LinienWidget"
+          # iPhone only: an iPad variant with portrait alone is rejected at upload
+          for plist in "$APP/Info.plist" "$APP/PlugIns/LinienWidget.appex/Info.plist"; do
+            family=$(plutil -extract UIDeviceFamily json -o - "$plist")
+            echo "$plist: $family"
+            test "$family" = "[1]"
+          done
