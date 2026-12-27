@@ -6,3 +6,4 @@ ios/*.xcodeproj/
 __pycache__/
 demos/
 docs/
+ios/**/Info.plist

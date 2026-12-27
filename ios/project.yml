@@ -1,0 +1,58 @@
+name: Linien
+options:
+  bundleIdPrefix: de.luka
+  developmentLanguage: de
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  LinienCore:
+    path: ../core
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Linien:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies:
+      - package: LinienCore
+      - target: LinienWidget
+    scheme: {}
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Linien
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleURLTypes:
+          - CFBundleURLName: de.luka.linien
+            CFBundleURLSchemes: [linien]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.luka.linien
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  LinienWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    dependencies:
+      - package: LinienCore
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Linien
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.luka.linien.widget
