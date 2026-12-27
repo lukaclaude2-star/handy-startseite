@@ -1,0 +1,42 @@
+name: Shot
+
+on:
+  push:
+    branches: [shot]
+
+jobs:
+  shot:
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for the simulator
+        working-directory: ios
+        run: |
+          newest=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$newest" ]; then sudo xcode-select -s "$newest"; fi
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
+          xcodebuild -project Linien.xcodeproj -scheme Linien -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
+            build 2>&1 | grep -E "error:|BUILD" || true
+          test -f "$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator/Linien.app/Linien"
+      - name: Screenshot
+        run: |
+          device=$(xcrun simctl list devices available | grep -E "^ +iPhone 1[67]( Pro)? \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device"
+          xcrun simctl install "$device" "$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator/Linien.app"
+          xcrun simctl privacy "$device" grant calendar de.luka.linien
+          xcrun simctl privacy "$device" grant location de.luka.linien
+          xcrun simctl location "$device" set 52.52,13.40
+          xcrun simctl launch "$device" de.luka.linien
+          sleep 45
+          xcrun simctl io "$device" screenshot "$RUNNER_TEMP/app.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shot
+          path: ${{ runner.temp }}/app.png
