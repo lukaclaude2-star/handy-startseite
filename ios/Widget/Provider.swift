@@ -13,7 +13,7 @@ struct Provider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> Void) {
-        let entries = minuteDates(from: .now, count: 60, calendar: .current).map(Entry.init)
-        completion(Timeline(entries: entries, policy: .atEnd))
+        let plan = widgetPlan(from: .now, calendar: .current)
+        completion(Timeline(entries: plan.dates.map(Entry.init), policy: .after(plan.reload)))
     }
 }

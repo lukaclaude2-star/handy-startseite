@@ -53,3 +53,13 @@ final class LinienCoreTests: XCTestCase {
         XCTAssertTrue(contourSegments(width: 0, height: 0, phase: 0, cell: 9).isEmpty)
     }
 }
+
+extension LinienCoreTests {
+    // iOS may deliver the next timeline late; the clock must not freeze meanwhile
+    func testWidgetTimelineOutlastsItsReload() {
+        let plan = widgetPlan(from: date(27, 23, 30, 10), calendar: calendar)
+        XCTAssertEqual(plan.dates.first, date(27, 23, 30))
+        XCTAssertGreaterThanOrEqual(plan.dates.last!.timeIntervalSince(plan.reload), 29 * 60)
+        XCTAssertEqual(plan.reload, date(28, 0, 30))
+    }
+}

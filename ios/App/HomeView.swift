@@ -7,6 +7,7 @@ struct HomeView: View {
     @Environment(\.openURL) private var openURL
     @State private var query = ""
     @FocusState private var searching: Bool
+    @State private var pending: Route?
 
     private let claude = URL(string: "https://claude.ai/new")!
 
@@ -47,15 +48,21 @@ struct HomeView: View {
             .ignoresSafeArea(.keyboard)
             .onTapGesture { searching = false }
         }
-        .onOpenURL { url in
-            guard let target = route(for: url) else { return }
-            // Right after a cold start the field cannot take focus yet
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                switch target {
-                case .search: searching = true
-                case .claude: openURL(claude)
+        .onOpenURL { pending = route(for: $0) }
+        .task(id: Pending(route: pending, active: scenePhase == .active)) {
+            guard scenePhase == .active, let target = pending else { return }
+            switch target {
+            case .claude:
+                openURL(claude)
+            case .search:
+                // Right after a cold start the field may refuse focus for a moment
+                for _ in 0..<10 where !searching {
+                    searching = true
+                    try? await Task.sleep(for: .milliseconds(150))
+                    if Task.isCancelled { return }
                 }
             }
+            pending = nil
         }
     }
 
@@ -64,6 +71,11 @@ struct HomeView: View {
         openURL(url)
         query = ""
     }
+}
+
+private struct Pending: Equatable {
+    let route: Route?
+    let active: Bool
 }
 
 private struct Panel: ViewModifier {

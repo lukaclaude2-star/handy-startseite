@@ -11,3 +11,7 @@ public func phase(for date: Date, calendar: Calendar) -> Double {
     let hour = calendar.dateInterval(of: .hour, for: date)?.start ?? date
     return (hour.timeIntervalSince1970 / 3600).truncatingRemainder(dividingBy: 1000) * 0.6
 }
+
+public func widgetPlan(from start: Date, calendar: Calendar) -> (dates: [Date], reload: Date) {
+    (minuteDates(from: start, count: 90, calendar: calendar), minuteDates(from: start, count: 1, calendar: calendar)[0].addingTimeInterval(3600))
+}
