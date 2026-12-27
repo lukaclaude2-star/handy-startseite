@@ -64,7 +64,7 @@ final class InfoTests: XCTestCase {
 
     func testStatusWithoutShift() {
         XCTAssertEqual(workStatus(nil, now: date(27, 13, 0), calendar: calendar),
-                       WorkStatus(lead: "Keine Arbeit eingetragen", trail: "", progress: 0))
+                       WorkStatus(lead: "Keine Arbeit", trail: "", progress: 0))
     }
 
     func testForecastAddressRoundsThePosition() {
