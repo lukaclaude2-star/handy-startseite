@@ -34,6 +34,8 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Dark
         ITSAppUsesNonExemptEncryption: false
+        NSCalendarsFullAccessUsageDescription: Damit die Startseite zeigen kann, wann du Arbeit hast.
+        NSLocationWhenInUseUsageDescription: Für das Wetter an deinem Ort. Dein Standort geht nur auf etwa einen Kilometer genau an Open-Meteo.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.luka.linien
@@ -51,6 +53,7 @@ targets:
         CFBundleDisplayName: Linien
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSCalendarsFullAccessUsageDescription: Damit das Widget zeigen kann, wann du Arbeit hast.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

@@ -1,3 +1,4 @@
+import LinienCore
 import SwiftUI
 
 extension Color {
@@ -7,12 +8,18 @@ extension Color {
                   blue: Double(hex & 0xff) / 255)
     }
 
-    static let ground = Color(hex: 0x070b0a)
+    static let ground = Color(hex: 0x02040a)
+    // Only the old contour view still uses these two
     static let contour = Color(hex: 0x22342e)
     static let mainContour = Color(hex: 0x5f8577)
-    static let dateText = Color(hex: 0x8fa39b)
-    static let text = Color(hex: 0xd9dbde)
-    static let border = Color(hex: 0x2b3b36)
+}
+
+func accentColor(_ part: Daypart) -> Color {
+    switch part {
+    case .tag: return Color(hex: 0x6ff0c4)
+    case .abend: return Color(hex: 0xff9a75)
+    case .nacht: return Color(hex: 0x7fc4ff)
+    }
 }
 
 let german = Locale(identifier: "de_DE")
