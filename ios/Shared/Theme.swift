@@ -14,7 +14,7 @@ extension Color {
     static let mainContour = Color(hex: 0x5f8577)
 }
 
-func accentColor(_ part: Daypart) -> Color {
+func daypartColor(_ part: Daypart) -> Color {
     switch part {
     case .tag: return Color(hex: 0x6ff0c4)
     case .abend: return Color(hex: 0xff9a75)
