@@ -6,18 +6,41 @@ import WidgetKit
 struct LinienWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "linien", provider: Provider()) { entry in
-            WidgetView(entry: entry)
-                .containerBackground(for: .widget) {
-                    // Widgets cannot run the live shader, so each time of day has a still of it
-                    Image("land-" + daypart(hour: Calendar.current.component(.hour, from: entry.date)).rawValue)
-                        .resizable()
-                        .scaledToFill()
-                }
+            EntryView(entry: entry)
         }
         .configurationDisplayName("Linien")
-        .description("Uhr, Arbeit, Suche und Claude.")
-        .supportedFamilies([.systemLarge])
+        .description("Uhr, Wetter, Arbeit, Suche und Claude.")
+        .supportedFamilies(families)
         .contentMarginsDisabled()
+    }
+
+    private var families: [WidgetFamily] {
+        // The full page size exists from iOS 27 on
+        if #available(iOS 27.0, *) { return [.systemExtraLargePortrait, .systemLarge] }
+        return [.systemLarge]
+    }
+}
+
+private struct EntryView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: Entry
+
+    var body: some View {
+        let large = family == .systemLarge
+        Group {
+            if large {
+                WidgetView(entry: entry)
+            } else {
+                PageView(date: entry.date, shift: entry.shift, hours: entry.hours)
+            }
+        }
+        .containerBackground(for: .widget) {
+            // Widgets cannot run the live shader, so each time of day has a still of it
+            let part = daypart(hour: Calendar.current.component(.hour, from: entry.date)).rawValue
+            Image((large ? "land-" : "seite-") + part)
+                .resizable()
+                .scaledToFill()
+        }
     }
 }
 

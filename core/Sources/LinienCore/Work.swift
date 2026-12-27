@@ -53,7 +53,7 @@ func timeText(_ date: Date, _ calendar: Calendar) -> String {
 
 public func workStatus(_ shift: Shift?, now: Date, calendar: Calendar) -> WorkStatus {
     guard let shift, shift.end > now else {
-        return WorkStatus(lead: "Keine Arbeit eingetragen", trail: "", progress: 0)
+        return WorkStatus(lead: "Keine Arbeit", trail: "", progress: 0)
     }
     if shift.start <= now {
         let share = now.timeIntervalSince(shift.start) / shift.end.timeIntervalSince(shift.start)
